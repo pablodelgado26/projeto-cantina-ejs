@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Produtos</title>
+    <link rel="stylesheet" href="../public/styles.css">
+</head>
+
+<body>
+    <header>
+        🍞 Cadastro de Produtos</h2>
+        <nav>
+            <a href="/dashboard">🏠 Início</a>
+            <a href="/gestao-estoque">📦 Estoque</a>
+            <a href="/logout">🚪 Sair</a>
+            <h2>
+        </nav>
+    </header>
+    <main>
+        <form action="/cadastro-produto" method="POST">
+            <input type="text" name="sku" placeholder="SKU">
+            <input type="text" name="name" placeholder="Nome do
+produto" required>
+            <input type="text" name="brand" placeholder="Marca">
+            <input type="text" name="model" placeholder="Modelo">
+            <input type="text" name="description" placeholder="Descrição">
+            <input type="text" name="unit" placeholder="Unidade">
+            <input type="number" name="qty" placeholder="Quantidade">
+            <input type="number" name="min_stock" placeholder="Estoque mínimo">
+            <button type="submit">Adicionar Produto</button>
+        </form>
+        <h3>Produtos Cadastrados</h3>
+        <table>
+            <tr>
+                <th>Nome</th>
+                <th>Qtd</th>
+                <th>Ações</th>
+            </tr>
+            <% produtos.forEach(p=> { %>
+                <tr>
+                    <td>
+                        <%= p.name %>
+                    </td>
+                    <td>
+                        <%= p.qty %>
+                    </td>
+                    <td>
+                        <form action="/cadastro-produto/delete/<%= p.id
+%>" method="POST">
+                            🗑️ Excluir</button>
+                            <button type="submit">
+                        </form>
+                    </td>
+                </tr>
+                <% }) %>
+        </table>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Cantina Escolar</title>
+    <link rel="stylesheet" href="../public/styles.css">
+</head>
+
+<body>
+    <header>
+        🥐 Bem-vindo, <%= usuario.name %>
+            </h2>
+            <nav>
+                <a href="/cadastro-produto">📦 Produtos</a>
+                <a href="/gestao-estoque">📋 Estoque</a>
+                <a href="/logout">🚪 Sair</a>
+                <h2>
+            </nav>
+    </header>
+    <main>
+        <h3>Resumo</h3>
+        <p>Total de Produtos: <%= totalProdutos %>
+        </p>
+        <p>Total de Movimentações: <%= totalMov %>
+        </p>
+        ⚠️ Produtos com estoque baixo:</h4>
+        <h4>
+            <ul>
+                <% produtosBaixos.forEach(p=> { %>
+                    <li>
+                        <%= p.name %> (Estoque: <%= p.qty %>)
+                    </li>
+                    <% }) %>
+            </ul>
+    </main>
+</body>
+
+</html>

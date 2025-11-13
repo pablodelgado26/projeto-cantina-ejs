@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestão de Estoque</title>
+    <link rel="stylesheet" href="../public/styles.css">
+</head>
+
+<body>
+    <header>
+        <h2>📦 Gestão de Estoque</h2>
+        <nav>
+            🏠 Início</a>
+            <a href="/cadastro-produto">🍞 Produtos</a>
+            <a href="/logout">🚪 Sair</a>
+            <a href="/dashboard">
+        </nav>
+    </header>
+    <main>
+        <form action="/gestao-estoque" method="POST">
+            <select name="product_id" required>
+                <option value="">Selecione o produto</option>
+                <% produtos.forEach(p=> { %>
+                    <option value="<%= p.id %>">
+                        <%= p.name %>
+                    </option>
+                    <% }) %>
+            </select>
+            <select name="type">
+                <option value="entrada">Entrada</option>
+                <option value="saida">Saída</option>
+            </select>
+            <input type="number" name="quantity" placeholder="Quantidade" required>
+            <input type="date" name="movement_date" required>
+            <input type="text" name="note" placeholder="Observação">
+            <button type="submit">Registrar</button>
+        </form>
+        <h3>Últimas Movimentações</h3>
+        <table>
+            <tr>
+                <th>Produto</th>
+                <th>Tipo</th>
+                <th>Qtd</th>
+                <th>Data</th>
+                <th>
+                    Saldo</th>
+                <th>Usuário</th>
+                <th>Nota</th>
+            </tr>
+            <% movimentos.forEach(m=> { %>
+                <tr>
+                    <td>
+                        <%= m.produto %>
+                    </td>
+                    <td>
+                        <%= m.type %>
+                    </td>
+                    <td>
+                        <%= m.quantity %>
+                    </td>
+                    <td>
+                        <%= m.data %>
+                    </td>
+                    <td>
+                        <%= m.balance_after %>
+                    </td>
+                    <td>
+                        <%= m.usuario %>
+                    </td>
+                    <td>
+                        <%= m.note %>
+                    </td>
+                </tr>
+                <% }) %>
+        </table>
+    </main>
+</body>
+
+</html>
